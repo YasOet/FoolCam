@@ -18,7 +18,7 @@
         <Slider
             x:Name="MinutesSlider"
             Maximum="10"
-            ValueChanged="MinutesOnValueChanged"/>
+            ValueChanged="MinutesSliderOnValueChanged"/>
             
         <Label
             Text="Automatisch Aufnahme speichern"
@@ -27,10 +27,10 @@
             VerticalTextAlignment="Center" />
         <CheckBox
             x:Name="Detection"
-            InputTransparent="True"
             IsChecked="True"
-            VerticalOptions="Center"
-            Color="{DynamicResource Primary}"/>
+            CheckedChanged="DetectionCheckedChanged"
+            Color="{DynamicResource Primary}"
+            />
         
         <Label
             x:Name="lblMessage"
