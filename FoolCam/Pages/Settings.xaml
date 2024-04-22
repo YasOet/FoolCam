@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoolCam.Pages.Settings"
+             Title="Settings">
+
+    <VerticalStackLayout>
+        <Label
+            Text="Settings"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            />
+        <Label
+            x:Name="lblSliderMinutes"
+            Text="Dauer der Aufnahme"
+            VerticalOptions="Start" 
+            HorizontalOptions="Start" />
+        <Slider
+            x:Name="MinutesSlider"
+            Maximum="10"
+            ValueChanged="MinutesOnValueChanged"/>
+            
+        <Label
+            Text="Automatisch Aufnahme speichern"
+            VerticalOptions="Start" 
+            InputTransparent="True"
+            VerticalTextAlignment="Center" />
+        <CheckBox
+            x:Name="Detection"
+            InputTransparent="True"
+            IsChecked="True"
+            VerticalOptions="Center"
+            Color="{DynamicResource Primary}"/>
+        
+        <Label
+            x:Name="lblMessage"
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Start" 
+            HorizontalOptions="Start" />
+
+
+        <Button
+                x:Name="btnOpenSettinsAGAIN"
+                Text="Open it AGAIN"
+                SemanticProperties.Hint=""
+                Clicked="OnSettingsClicked"
+                HorizontalOptions="Fill" />
+        <Button
+                x:Name="btnBackToHome"
+                Text="Back To Home"
+                SemanticProperties.Hint=""
+                Clicked="HomeOnClicked"
+                HorizontalOptions="Fill" />
+
+        <Button
+                x:Name="btnQuit"
+                Text="Verlassen"
+                BackgroundColor="OrangeRed"
+                SemanticProperties.Hint=""
+                Clicked="OnLeaveClicked"
+                HorizontalOptions="Fill" />
+    </VerticalStackLayout>
+</ContentPage>
