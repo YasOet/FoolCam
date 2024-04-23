@@ -4,60 +4,104 @@
              x:Class="FoolCam.Pages.Settings"
              Title="Settings">
 
-    <VerticalStackLayout>
-        <Label
-            Text="Settings"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center"
-            />
-        <Label
-            x:Name="lblSliderMinutes"
-            Text="Dauer der Aufnahme"
-            VerticalOptions="Start" 
-            HorizontalOptions="Start" />
-        <Slider
-            x:Name="MinutesSlider"
-            Maximum="10"
-            ValueChanged="MinutesSliderOnValueChanged"/>
-            
-        <Label
-            Text="Automatisch Aufnahme speichern"
-            VerticalOptions="Start" 
-            InputTransparent="True"
-            VerticalTextAlignment="Center" />
-        <CheckBox
-            x:Name="Detection"
-            IsChecked="True"
-            CheckedChanged="DetectionCheckedChanged"
-            Color="{DynamicResource Primary}"
-            />
+    <ScrollView Margin="10,10,10,10" >
+        <StackLayout Orientation="Vertical" >
+            <StackLayout Orientation="Horizontal" Margin="0,20,0,50">
+                <Label
+                    Text="Einstellungen"
+                    FontSize="Title"
+                    HorizontalOptions="CenterAndExpand" />
+            </StackLayout>
         
-        <Label
-            x:Name="lblMessage"
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Start" 
-            HorizontalOptions="Start" />
+            <StackLayout Orientation="Horizontal">
+                <CheckBox
+                    x:Name="Detection1"
+                    IsChecked="True"
+                    CheckedChanged="DetectionCheckedChanged"
+                    />
+                <Label
+                    Text="Automatisch Aufnahme speichern"
+                    InputTransparent="True"
+                    VerticalTextAlignment="Center" />
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal" Margin="0,10,0,10">
+                <Label
+                    Text="Aufnahme dauer: " />
+                <Picker x:Name="BufferPicker" Margin="0,-15,0,0" HorizontalOptions="EndAndExpand">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>5 Minuten</x:String>
+                            <x:String>15 Minuten</x:String>
+                            <x:String>20 Minuten</x:String>
+                            <x:String>25 Minuten</x:String>
+                            <x:String>30 Minuten</x:String>
+                            <x:String>45 Minuten</x:String>
+                            <x:String>50 Minuten</x:String>
+                            <x:String>55 Minuten</x:String>
+                            <x:String>60 Minuten</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal" Margin="0,10,0,10">
+                <Label
+                    Text="Auflösung: " />
+                <Picker x:Name="ResolutionPicker" Margin="0,-15,0,0" HorizontalOptions="EndAndExpand">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>144p</x:String>
+                            <x:String>240p</x:String>
+                            <x:String>360p</x:String>
+                            <x:String>480p</x:String>
+                            <x:String>720p</x:String>
+                            <x:String>1080p</x:String>
+                            <x:String>1440p</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal" Margin="0,10,0,10">
+                <Label
+                    Text="Bilder pro Sekunde: " />
+                <Picker x:Name="FramesPicker" Margin="10,-15,0,0" HorizontalOptions="EndAndExpand">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>15 FPS</x:String>
+                            <x:String>30 FPS</x:String>
+                            <x:String>45 FPS</x:String>
+                            <x:String>60 FPS</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </StackLayout>
+
+            <StackLayout Margin="0,50,0,0">
+                <Label
+                    Text="Made by"
+                    HorizontalOptions="CenterAndExpand"
+                    FontSize="Micro"
+                    />
+            </StackLayout>
+
+            <StackLayout Margin="0,0,0,50">
+                <Label
+                    Text="DEEZ NUTS"
+                    HorizontalOptions="CenterAndExpand"
+                    FontSize="Subtitle"
+                    />
+            </StackLayout>
 
 
-        <Button
-                x:Name="btnOpenSettinsAGAIN"
-                Text="Open it AGAIN"
-                SemanticProperties.Hint=""
-                Clicked="OnSettingsClicked"
-                HorizontalOptions="Fill" />
-        <Button
-                x:Name="btnBackToHome"
-                Text="Back To Home"
-                SemanticProperties.Hint=""
-                Clicked="HomeOnClicked"
-                HorizontalOptions="Fill" />
-
-        <Button
-                x:Name="btnQuit"
-                Text="Verlassen"
-                BackgroundColor="OrangeRed"
-                SemanticProperties.Hint=""
-                Clicked="OnLeaveClicked"
-                HorizontalOptions="Fill" />
-    </VerticalStackLayout>
+            <StackLayout>
+                <Button
+                    x:Name="btnExit"
+                    Text="Zurück"
+                    Clicked="OnExitClicked"
+                    CornerRadius="0"/>
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
 </ContentPage>
