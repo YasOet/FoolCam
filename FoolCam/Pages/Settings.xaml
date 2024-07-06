@@ -15,9 +15,9 @@
         
             <StackLayout Orientation="Horizontal">
                 <CheckBox
-                    x:Name="Detection1"
+                    x:Name="AutoSave"
                     IsChecked="True"
-                    CheckedChanged="DetectionCheckedChanged"
+                    CheckedChanged="OnAutoSaveChanged"
                     />
                 <Label
                     Text="Automatisch Aufnahme speichern"
@@ -28,54 +28,19 @@
             <StackLayout Orientation="Horizontal" Margin="0,10,0,10">
                 <Label
                     Text="Aufnahme dauer: " />
-                <Picker x:Name="BufferPicker" Margin="0,-15,0,0" HorizontalOptions="EndAndExpand">
-                    <Picker.ItemsSource>
-                        <x:Array Type="{x:Type x:String}">
-                            <x:String>5 Minuten</x:String>
-                            <x:String>15 Minuten</x:String>
-                            <x:String>20 Minuten</x:String>
-                            <x:String>25 Minuten</x:String>
-                            <x:String>30 Minuten</x:String>
-                            <x:String>45 Minuten</x:String>
-                            <x:String>50 Minuten</x:String>
-                            <x:String>55 Minuten</x:String>
-                            <x:String>60 Minuten</x:String>
-                        </x:Array>
-                    </Picker.ItemsSource>
-                </Picker>
+                <Picker x:Name="BufferPicker" Margin="0,-15,0,0" HorizontalOptions="EndAndExpand" SelectedIndexChanged="OnBufferPickerChanged"/>
             </StackLayout>
 
             <StackLayout Orientation="Horizontal" Margin="0,10,0,10">
                 <Label
                     Text="Auflösung: " />
-                <Picker x:Name="ResolutionPicker" Margin="0,-15,0,0" HorizontalOptions="EndAndExpand">
-                    <Picker.ItemsSource>
-                        <x:Array Type="{x:Type x:String}">
-                            <x:String>144p</x:String>
-                            <x:String>240p</x:String>
-                            <x:String>360p</x:String>
-                            <x:String>480p</x:String>
-                            <x:String>720p</x:String>
-                            <x:String>1080p</x:String>
-                            <x:String>1440p</x:String>
-                        </x:Array>
-                    </Picker.ItemsSource>
-                </Picker>
+                <Picker x:Name="ResolutionPicker" Margin="0,-15,0,0" HorizontalOptions="EndAndExpand" SelectedIndexChanged="OnResolutionPickerChanged"/>
             </StackLayout>
 
             <StackLayout Orientation="Horizontal" Margin="0,10,0,10">
                 <Label
                     Text="Bilder pro Sekunde: " />
-                <Picker x:Name="FramesPicker" Margin="10,-15,0,0" HorizontalOptions="EndAndExpand">
-                    <Picker.ItemsSource>
-                        <x:Array Type="{x:Type x:String}">
-                            <x:String>15 FPS</x:String>
-                            <x:String>30 FPS</x:String>
-                            <x:String>45 FPS</x:String>
-                            <x:String>60 FPS</x:String>
-                        </x:Array>
-                    </Picker.ItemsSource>
-                </Picker>
+                <Picker x:Name="FramesPicker" Margin="10,-15,0,0" HorizontalOptions="EndAndExpand" SelectedIndexChanged="OnFramesPickerChanged"/>
             </StackLayout>
 
             <StackLayout Margin="0,50,0,0">

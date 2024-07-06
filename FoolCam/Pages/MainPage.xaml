@@ -4,56 +4,154 @@
              xmlns:cv="clr-namespace:Camera.MAUI;assembly=Camera.MAUI"
              x:Class="FoolCam.Pages.MainPage"
              Title="">
-        
+
     <StackLayout Orientation="Vertical" Margin="0">
-        <StackLayout 
-            Spacing="0"
-            Padding="0,0"
-            VerticalOptions="CenterAndExpand"
-            HorizontalOptions="CenterAndExpand">
-            <cv:CameraView
-                x:Name="cameraView"
-                WidthRequest="400"
-                HeightRequest="700"
-                CamerasLoaded="OnCameraLoaded"/>
-        </StackLayout>
-        <StackLayout 
+        <StackLayout
+            Spacing="9"
             Orientation="Horizontal"
             VerticalOptions="Start"
             HorizontalOptions="CenterAndExpand">
-            <Button 
-                ToolTipProperties.Text="Galerie öffnen" 
-                TextColor="White" 
-                Text="Einstellungen" 
-                BackgroundColor="Transparent" 
-                BorderColor="Gray" 
-                BorderWidth="1" 
-                CornerRadius="0"
-                Clicked="OnSettingsClicked"/>
-            <Button 
-                ToolTipProperties.Text="Galerie öffnen" 
+            <Label
+                x:Name="lblFPS"
+                Text="FPS: NULL"
+                HorizontalTextAlignment="End"
+                />
+            <Label
+                x:Name="lblAufloesung"
+                Text="Resolution: NULL"
+                HorizontalTextAlignment="End"
+                />
+            <Label
+                x:Name="lblBuffer"
+                Text="Length: NULL"
+                HorizontalTextAlignment="End"
+                />
+        </StackLayout>
+        <Grid VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <cv:CameraView
+                x:Name="cameraView"
+                VerticalOptions="FillAndExpand"
+                HorizontalOptions="FillAndExpand"
+                CamerasLoaded="OnCameraLoaded"/>
+
+
+
+            <!-- Info Buttons -->
+
+            <StackLayout
+                Spacing="0"
+                Orientation="Vertical"
+                VerticalOptions="End"
+                HorizontalOptions="CenterAndExpand"
+                Margin="100">
+
+                <Label
+                    x:Name="lblMinSaved"
+                    Text="MINSAVED"
+                    TextColor="Lime"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    FontSize="Large" />
+                <Label
+                    x:Name="lblFramesSaved"
+                    Text="FRAMESSAVED"
+                    TextColor="Red"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    FontSize="Large" />
+            </StackLayout>
+
+            <!-- Menue Buttons -->
+            <StackLayout
+                Spacing="0"
+                Orientation="Horizontal"
+                VerticalOptions="Start"
+                HorizontalOptions="End"
+                Margin="10">
+                <Image
+                    Source="settings_icon.png"
+                    WidthRequest="32">
+                </Image>
+            </StackLayout>
+            <StackLayout
+                Spacing="0"
+                Orientation="Horizontal"
+                VerticalOptions="Start"
+                HorizontalOptions="End"
+                Margin="10">
+                <Button
+                    x:Name="btnSettings"
+                    WidthRequest="32"
+                    HeightRequest="32"
+                    BackgroundColor="Transparent"
+                    BorderColor="Transparent" 
+                    Clicked="OnSettingsClicked"
+                    />
+
+            </StackLayout>
+
+            <!-- Player Menue Buttons -->
+
+            <StackLayout
+                Spacing="50"
+                Margin="20"
+                Orientation="Horizontal"
+                VerticalOptions="End"
+                HorizontalOptions="CenterAndExpand">
+
+
+                <Button 
+                x:Name="btnDirectory"
                 TextColor="White" 
                 Text="Galerie" 
-                BackgroundColor="Transparent" 
-                BorderColor="Gray" 
+                ScaleX="1.5"
+                ScaleY="0.8"
+                BackgroundColor="Gray"
+                BorderColor="Blue" 
                 BorderWidth="1" 
-                CornerRadius="0"/>
-            <Button 
-                ToolTipProperties.Text="Aufnahme starten/beenden" 
+                CornerRadius="0"
+                Clicked="OnDirectoryClickAsync"/>
+
+                <Button
+                x:Name="btnSave"
+                TextColor="White" 
+                Text="Speichern"
+                ScaleX="1.5"
+                ScaleY="1"
+                BackgroundColor="Gray"
+                BorderColor="Black" 
+                BorderWidth="1" 
+                CornerRadius="0"
+                Clicked="OnSaveClick"/>
+            </StackLayout>
+
+            <StackLayout
+                Spacing="0"
+                Margin="20"
+                Orientation="Horizontal"
+                VerticalOptions="End"
+                HorizontalOptions="CenterAndExpand">
+
+                <Button 
+                x:Name="btnRecord"
                 TextColor="White" 
                 Text="Start" 
-                BackgroundColor="Transparent" 
-                BorderColor="Gray" 
+                BackgroundColor="Red"
+                BorderColor="Red"
+                ScaleX="1.5"
+                ScaleY="1.5"
+                CornerRadius="30"
                 BorderWidth="1" 
-                CornerRadius="0"/>
-            <Button 
-                ToolTipProperties.Text="Speichern" 
-                Text="Speichern" 
-                TextColor="White" 
-                BackgroundColor="Transparent" 
-                BorderColor="Gray" 
-                BorderWidth="1" 
-                CornerRadius="0"/>
-        </StackLayout>
+                Clicked="OnRecordingClick"/>
+            </StackLayout>
+        </Grid>
     </StackLayout>
 </ContentPage>

@@ -17,7 +17,6 @@ namespace FoolCam.Pages
         {
             current = App.Current.MainPage;
         }
-
         public void Navgiate(Page cp)
         {
             prevPages.Add(current);

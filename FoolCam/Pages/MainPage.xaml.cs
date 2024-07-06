@@ -1,18 +1,25 @@
-﻿namespace FoolCam.Pages;
+﻿using Microsoft.Maui.Controls.PlatformConfiguration;
+
+namespace FoolCam.Pages;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Media;
+using Microsoft.Maui;
+using System.Diagnostics;
+using System.Reflection.PortableExecutable;
 
 public partial class MainPage : ContentPage
 {
     int count = 0;
     private PageHandle ph = new PageHandle();
     private VideoBuffer vb;
+    private SettingsHandle sh;
 
 
     public MainPage()
     {
         InitializeComponent();
-        vb = new VideoBuffer();
+        vb = new VideoBuffer(cameraView,lblFramesSaved,lblMinSaved);
+        LoadSettings();
 
     }
     public void OnSettingsClicked(object sender, EventArgs args)
@@ -30,20 +37,25 @@ public partial class MainPage : ContentPage
         });
     }
 
-    private async void OnRecordingClick()
+    private void OnRecordingClick(object sender, EventArgs args)
     {
-        if(!MediaPicker.IsCaptureSupported) return;
+        if (vb.CheckIfRecording())
+        {
+
+            vb.SetRecordStatus(false);
+
+            btnRecord.Text = "Start";
+            btnRecord.BackgroundColor = Colors.Red;
+            btnRecord.BorderColor = Colors.Red;
+            return;
+        }
         try
         {
-            var options = new MediaPickerOptions { Title = "Video auswählen" };
-            var mediaFile = await MediaPicker.PickVideoAsync(options);
+            vb.Start();
 
-            if(mediaFile != null)
-            {
-                byte[] videoData = await ConvertMediaFileToByteArray(mediaFile);
-                vb.AddData(videoData);
-            }
-
+            btnRecord.Text = "Stop";
+            btnRecord.BackgroundColor = Colors.LawnGreen;
+            btnRecord.BorderColor = Colors.LawnGreen;
         }
         catch(Exception ex)
         {
@@ -51,55 +63,55 @@ public partial class MainPage : ContentPage
         }
     }
 
-    private async Task<byte[]> ConvertMediaFileToByteArray(FileResult mediaFile)
+    private async void OnSaveClick(object sender, EventArgs args)
     {
-        using (var memoryStream = new MemoryStream())
+        if (!vb.CheckIfRecording()) { await DisplayAlert("Speichern nicht möglich.", "Es läuft derzeit keine Aufnahme, so das ein Speichervorgang ausgeführt werden kann.", "OK"); return; };
+        try
         {
-            using (var stream = await mediaFile.OpenReadAsync())
+            await vb.SaveVideoFile(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos));
+
+            await DisplayAlert("Speichern erfolgt.", "Aufnahme wurde gespeichert.\n" + FileSystem.AppDataDirectory, "OK");
+
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
+    }
+
+    private async void OnDirectoryClickAsync(object sender, EventArgs args)
+    {
+        if (await PermissionHandler.ReqStorageReadPermissionAsync())
+        {
+            try
             {
-                await stream.CopyToAsync(memoryStream);
+                string directoryPath = FileSystem.AppDataDirectory;
+
+                if (Directory.Exists(directoryPath))
+                {
+                    var file = await FilePicker.PickAsync(new PickOptions
+                    {
+                        PickerTitle = "Select Directory",
+                        FileTypes = FilePickerFileType.Videos
+                    });
+                }
+                else
+                {
+                    await DisplayAlert("Error", "Directory does not exist.", "OK");
+                }
             }
-
-            return memoryStream.ToArray();
-        }
-    }
-
-    private async void OnSaveClick()
-    {
-        try
-        {
-            await this.SaveVideoToFile(vb.GetBufferedData());
-        }
-        catch (Exception ex)
-        {
-            throw new Exception(ex.Message);
-        }
-    }
-
-    private async Task OnDirectoryClickAsync()
-    {
-        try
-        {
-            var directoryPath = FileSystem.AppDataDirectory;
-            await Launcher.OpenAsync(new OpenFileRequest
+            catch (Exception ex)
             {
-                File = new ReadOnlyFile(directoryPath)
-            });
-        }
-        catch (Exception ex)
-        {
-            throw new Exception(ex.Message);
+                throw new Exception(ex.Message);
+            }
         }
     }
 
-    private async Task SaveVideoToFile(byte[] videoData)
+    private void LoadSettings()
     {
-        var fileName = "FoolCam_" + DateTime.Now.Year + "_" + DateTime.Now.Month + "_" + DateTime.Now.Day + "_" + DateTime.Now.Hour + "_" + DateTime.Now.Minute + "_" + DateTime.Now.Second + "_" + DateTime.Now.Millisecond + ".mp4";
-        var filePath = Path.Combine(FileSystem.AppDataDirectory, fileName);
-
-        using (var fileStream = File.Create(filePath))
-        {
-            await fileStream.WriteAsync(videoData, 0, videoData.Length);
-        }
+        this.sh = new SettingsHandle();
+        lblFPS.Text = "FPS: " + this.sh.getFpsByIndex(this.sh.getFPSIndex());
+        lblAufloesung.Text = "Resolution: " + this.sh.getResByIndex(this.sh.getResIndex()) + "p";
+        lblBuffer.Text = "Length: " + this.sh.getBufferByIndex(this.sh.getBufferIndex()) + " Min";
     }
 }
