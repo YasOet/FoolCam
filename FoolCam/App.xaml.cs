@@ -7,8 +7,11 @@ namespace FoolCam
         public App()
         {
             InitializeComponent();
+            var navPage = new NavigationPage(new MainPage());
+            navPage.BarBackground = Colors.Transparent;
+            navPage.BarTextColor = Colors.White;
 
-            MainPage = new AppShell();
+            MainPage = navPage;
         }
     }
 }

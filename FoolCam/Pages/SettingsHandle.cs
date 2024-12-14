@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FoolCam
+namespace FoolCam.Pages
 {
     class SettingsHandle
     {
@@ -15,7 +15,7 @@ namespace FoolCam
         private bool autoSave = true;
 
         private int[] bufferList = { 5, 15, 20, 25, 30, 45, 50, 55, 60 };
-        private int[] fpsList = { 15,30,60 };
+        private int[] fpsList = { 15, 30 };
         private int[] resolutions = { 144, 240, 360, 480, 720, 1080, 1440 };
 
 
@@ -26,14 +26,14 @@ namespace FoolCam
         public void setFpsIndex(int index)
         {
             if (index < 0) return;
-            if(index >= fpsList.Length) return;
-            this.fpsIndex = index;
-            this.SaveSettings();
+            if (index >= fpsList.Length) return;
+            fpsIndex = index;
+            SaveSettings();
         }
-        public int getFpsByIndex(int index)
+        public int getFPSByIndex(int index)
         {
             if (index >= fpsList.Length) return -1;
-            if(index < 0) return -1;
+            if (index < 0) return -1;
             return fpsList[index];
         }
         public int getFPSIndex()
@@ -45,8 +45,8 @@ namespace FoolCam
         {
             if (index < 0) return;
             if (index >= resolutions.Length) return;
-            this.resolutionIndex = index;
-            this.SaveSettings();
+            resolutionIndex = index;
+            SaveSettings();
         }
         public int getResByIndex(int index)
         {
@@ -63,8 +63,8 @@ namespace FoolCam
         {
             if (index < 0) return;
             if (index >= bufferList.Length) return;
-            this.resolutionIndex = index;
-            this.SaveSettings();
+            resolutionIndex = index;
+            SaveSettings();
         }
         public int getBufferByIndex(int index)
         {
@@ -80,13 +80,15 @@ namespace FoolCam
         // AUTOSAVE
         public void setAutoSaveState(bool state)
         {
-            this.autoSave = state;
-            this.SaveSettings();
+            autoSave = state;
+            SaveSettings();
         }
-        public bool getAutoSaveState() { return this.autoSave; }
+        public bool getAutoSaveState() { return autoSave; }
 
         // SAVE SETTINGS IN FILE
 
         private void SaveSettings() { }
+
+        public static SettingsHandle LoadSettings() { return new SettingsHandle(); }
     }
 }

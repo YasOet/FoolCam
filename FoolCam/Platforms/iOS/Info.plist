@@ -28,5 +28,9 @@
 	</array>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Wir benötigen Zugriff auf die Kamera.</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>Wir benötigen Zugriff auf die Fotobibliothek.</string>
 </dict>
 </plist>

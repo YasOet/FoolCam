@@ -2,19 +2,20 @@ namespace FoolCam.Pages;
 
 public partial class Settings : ContentPage
 {
-	private PageHandle ph;
+	//private PageHandle ph;
     private SettingsHandle sh;
 
 	static int count;
     //GEHÖRT ZUM TEST DAZU
     //StackLayout stackLayout = new StackLayout();
-	public Settings(PageHandle ph)
+	public Settings(/*PageHandle ph*/)
 	{
 		InitializeComponent();
+        /*
+        count = ph.prevPages.Count;
+        this.ph = ph;*/
         sh = new SettingsHandle();
         LoadSettings();
-        count = ph.prevPages.Count;
-        this.ph = ph;
 
     }
 
@@ -38,11 +39,11 @@ public partial class Settings : ContentPage
 
 
         index = 0;
-        value = this.sh.getFpsByIndex(index);
+        value = this.sh.getFPSByIndex(index);
         while (value != -1)
         {
             FramesPicker.Items.Add(value + " FPS");
-            value = this.sh.getFpsByIndex(++index);
+            value = this.sh.getFPSByIndex(++index);
         }
         FramesPicker.SelectedIndex = this.sh.getFPSIndex();
 
@@ -58,12 +59,6 @@ public partial class Settings : ContentPage
     }
 
     // EVENTHANDLER
-    public void OnExitClicked(object sender, EventArgs e)
-	{
-		if (ph != null) {
-			ph.LoadPrev();
-		}
-    }
     private void OnAutoSaveChanged(object sender, EventArgs args)
     {
         this.sh.setAutoSaveState(AutoSave.IsChecked);

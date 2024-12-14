@@ -1,157 +1,108 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<FlyoutPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:cv="clr-namespace:Camera.MAUI;assembly=Camera.MAUI"
              x:Class="FoolCam.Pages.MainPage"
-             Title="">
+            
+            Title="MainPage"
+            FlyoutLayoutBehavior="Popover"
+            >
 
-    <StackLayout Orientation="Vertical" Margin="0">
-        <StackLayout
-            Spacing="9"
-            Orientation="Horizontal"
-            VerticalOptions="Start"
-            HorizontalOptions="CenterAndExpand">
-            <Label
-                x:Name="lblFPS"
-                Text="FPS: NULL"
-                HorizontalTextAlignment="End"
-                />
-            <Label
-                x:Name="lblAufloesung"
-                Text="Resolution: NULL"
-                HorizontalTextAlignment="End"
-                />
-            <Label
-                x:Name="lblBuffer"
-                Text="Length: NULL"
-                HorizontalTextAlignment="End"
-                />
-        </StackLayout>
-        <Grid VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menue">
+            <VerticalStackLayout HorizontalOptions="Fill" Margin="-5,0">
+                <Label Text="" FontSize="Header" />
+                <HorizontalStackLayout HorizontalOptions="Center">
+                    <Label Text="Menue" FontSize="Title" />
+                </HorizontalStackLayout>
+                <Label Text="" FontSize="Header" />
+                <Button CornerRadius="0" BorderWidth="1" BorderColor="Gray" BackgroundColor="Transparent" TextColor="White" Text="Options" Clicked="OnSettingsClick" />
+            </VerticalStackLayout>
+        </ContentPage>
+    </FlyoutPage.Flyout>
 
-            <cv:CameraView
-                x:Name="cameraView"
-                VerticalOptions="FillAndExpand"
-                HorizontalOptions="FillAndExpand"
-                CamerasLoaded="OnCameraLoaded"/>
+    <FlyoutPage.Detail>
+        <ContentPage
+             Title="MainPage">
+            <Grid VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
+                <!-- Info Buttons -->
 
-
-
-            <!-- Info Buttons -->
-
-            <StackLayout
+                <StackLayout
                 Spacing="0"
                 Orientation="Vertical"
                 VerticalOptions="End"
                 HorizontalOptions="CenterAndExpand"
                 Margin="100">
 
-                <Label
+                    <Label
                     x:Name="lblMinSaved"
                     Text="MINSAVED"
                     TextColor="Lime"
                     VerticalOptions="Center"
                     HorizontalOptions="Center"
                     FontSize="Large" />
-                <Label
+                    <Label
                     x:Name="lblFramesSaved"
                     Text="FRAMESSAVED"
                     TextColor="Red"
                     VerticalOptions="Center"
                     HorizontalOptions="Center"
                     FontSize="Large" />
-            </StackLayout>
+                </StackLayout>
+                <!-- Player Menue Buttons -->
+                <StackLayout
+                    Spacing="50"
+                    Margin="20"
+                    Orientation="Horizontal"
+                    VerticalOptions="End"
+                    HorizontalOptions="CenterAndExpand">
 
-            <!-- Menue Buttons -->
-            <StackLayout
-                Spacing="0"
-                Orientation="Horizontal"
-                VerticalOptions="Start"
-                HorizontalOptions="End"
-                Margin="10">
-                <Image
-                    Source="settings_icon.png"
-                    WidthRequest="32">
-                </Image>
-            </StackLayout>
-            <StackLayout
-                Spacing="0"
-                Orientation="Horizontal"
-                VerticalOptions="Start"
-                HorizontalOptions="End"
-                Margin="10">
-                <Button
-                    x:Name="btnSettings"
-                    WidthRequest="32"
-                    HeightRequest="32"
-                    BackgroundColor="Transparent"
-                    BorderColor="Transparent" 
-                    Clicked="OnSettingsClicked"
+
+                        <Button 
+                    x:Name="btnDirectory"
+                    TextColor="White" 
+                    Text="Galerie" 
+                    ScaleX="1.5"
+                    ScaleY="0.8"
+                    BackgroundColor="Gray"
+                    BorderColor="Blue" 
+                    BorderWidth="1" 
+                    CornerRadius="0"
                     />
 
-            </StackLayout>
+                        <Button
+                    x:Name="btnSave"
+                    TextColor="White" 
+                    Text="Speichern"
+                    ScaleX="1.5"
+                    ScaleY="1"
+                    BackgroundColor="Gray"
+                    BorderColor="Black" 
+                    BorderWidth="1" 
+                    CornerRadius="0"
+                    />
+                    </StackLayout>
 
-            <!-- Player Menue Buttons -->
+                <StackLayout
+                    Spacing="0"
+                    Margin="20"
+                    Orientation="Horizontal"
+                    VerticalOptions="End"
+                    HorizontalOptions="CenterAndExpand">
 
-            <StackLayout
-                Spacing="50"
-                Margin="20"
-                Orientation="Horizontal"
-                VerticalOptions="End"
-                HorizontalOptions="CenterAndExpand">
-
-
-                <Button 
-                x:Name="btnDirectory"
-                TextColor="White" 
-                Text="Galerie" 
-                ScaleX="1.5"
-                ScaleY="0.8"
-                BackgroundColor="Gray"
-                BorderColor="Blue" 
-                BorderWidth="1" 
-                CornerRadius="0"
-                Clicked="OnDirectoryClickAsync"/>
-
-                <Button
-                x:Name="btnSave"
-                TextColor="White" 
-                Text="Speichern"
-                ScaleX="1.5"
-                ScaleY="1"
-                BackgroundColor="Gray"
-                BorderColor="Black" 
-                BorderWidth="1" 
-                CornerRadius="0"
-                Clicked="OnSaveClick"/>
-            </StackLayout>
-
-            <StackLayout
-                Spacing="0"
-                Margin="20"
-                Orientation="Horizontal"
-                VerticalOptions="End"
-                HorizontalOptions="CenterAndExpand">
-
-                <Button 
-                x:Name="btnRecord"
-                TextColor="White" 
-                Text="Start" 
-                BackgroundColor="Red"
-                BorderColor="Red"
-                ScaleX="1.5"
-                ScaleY="1.5"
-                CornerRadius="30"
-                BorderWidth="1" 
-                Clicked="OnRecordingClick"/>
-            </StackLayout>
-        </Grid>
-    </StackLayout>
-</ContentPage>
+                    <Button 
+                        x:Name="btnRecord"
+                        TextColor="White" 
+                        Text="Start" 
+                        BackgroundColor="Red"
+                        BorderColor="Red"
+                        ScaleX="1.5"
+                        ScaleY="1.5"
+                        CornerRadius="30"
+                        BorderWidth="1"
+                        Clicked="OnRecordingClick"
+                    />
+                </StackLayout>
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Detail>
+</FlyoutPage>

@@ -58,15 +58,6 @@
                     FontSize="Subtitle"
                     />
             </StackLayout>
-
-
-            <StackLayout>
-                <Button
-                    x:Name="btnExit"
-                    Text="Zurück"
-                    Clicked="OnExitClicked"
-                    CornerRadius="0"/>
-            </StackLayout>
         </StackLayout>
     </ScrollView>
 </ContentPage>

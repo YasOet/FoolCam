@@ -1,5 +1,12 @@
-﻿using Camera.MAUI;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.Maui.Controls;
+#if ANDROID
+using FoolCam.Platforms.Android.Views;
+using FoolCam.Platforms.Android.Handlers;
+#elif IOS
+using FoolCam.Platforms.iOS.Views;
+using FoolCam.Platforms.iOS.Handlers;
+#endif
 
 namespace FoolCam
 {
@@ -8,9 +15,16 @@ namespace FoolCam
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+            builder.ConfigureMauiHandlers(handlers =>
+            {
+#if ANDROID
+                handlers.AddHandler<AndroidCameraView,AndroidCameraViewHandler>();
+#elif IOS
+                handlers.AddHandler<iOSCameraView,iOSCameraViewHandler>();
+#endif
+            });
             builder
                 .UseMauiApp<App>()
-                .UseMauiCameraView()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -18,7 +32,7 @@ namespace FoolCam
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

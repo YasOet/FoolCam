@@ -32,8 +32,6 @@ namespace FoolCam.Pages
             current = prevPages[prevPages.Count - 1];
             prevPages.RemoveAt(prevPages.Count - 1);
             App.Current.MainPage = current;
-
-            //await Application.Current.MainPage.DisplayAlert("Alert",current.ToString(),"Ok");
         }
 
         public void BackToHome()

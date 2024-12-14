@@ -12,9 +12,4 @@
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="Pages/MainPage" />
 
-    <ShellContent
-        Title="Settings"
-        ContentTemplate="{DataTemplate local:Settings}"
-        Route="Pages/Settings" />
-
 </Shell>
