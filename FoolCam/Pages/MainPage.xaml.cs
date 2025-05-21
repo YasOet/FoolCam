@@ -1,5 +1,6 @@
 ﻿using FoolCam.Interfaces;
 using FoolCam.Factories;
+using FoolCam.Functions;
 
 namespace FoolCam.Pages
 {
@@ -7,12 +8,30 @@ namespace FoolCam.Pages
     {
         private ICameraView cameraView;
         bool recording = false;
+        private SensorService sensorService;
+        bool stopUIUpdate = false;
 
         public MainPage()
         {
             InitializeComponent();
-            SetupUI(this);
         }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            SetupUI(this);
+            sensorService = new SensorService();
+            stopUIUpdate = false;
+            Task.Run(() => { UpdateUI(); });
+        }
+
+        protected override void OnDisappearing() {
+            base.OnDisappearing();
+            stopUIUpdate = true;
+            sensorService.Stop();
+            sensorService = null;
+        }
+
 
         private void OnRecordingClick(object sender, EventArgs args)
         {
@@ -68,6 +87,19 @@ namespace FoolCam.Pages
             catch { }
         }
         #endregion
+
+        private async void UpdateUI()
+        {
+            while (!stopUIUpdate)
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                    lblSpeed.Text = sensorService.getSpeedInKmH() + " Km/H";
+                });
+                await Task.Delay(500);
+
+            }
+        }
     }
 
 }

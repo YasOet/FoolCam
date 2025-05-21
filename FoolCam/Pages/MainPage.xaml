@@ -22,28 +22,21 @@
 
     <FlyoutPage.Detail>
         <ContentPage
-             Title="MainPage">
+             Title="">
             <Grid VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
                 <!-- Info Buttons -->
 
                 <StackLayout
                 Spacing="0"
                 Orientation="Vertical"
-                VerticalOptions="End"
-                HorizontalOptions="CenterAndExpand"
-                Margin="100">
+                VerticalOptions="Start"
+                HorizontalOptions="End"
+                Margin="0">
 
                     <Label
-                    x:Name="lblMinSaved"
-                    Text="MINSAVED"
+                    x:Name="lblSpeed"
+                    Text="Speed"
                     TextColor="Lime"
-                    VerticalOptions="Center"
-                    HorizontalOptions="Center"
-                    FontSize="Large" />
-                    <Label
-                    x:Name="lblFramesSaved"
-                    Text="FRAMESSAVED"
-                    TextColor="Red"
                     VerticalOptions="Center"
                     HorizontalOptions="Center"
                     FontSize="Large" />
